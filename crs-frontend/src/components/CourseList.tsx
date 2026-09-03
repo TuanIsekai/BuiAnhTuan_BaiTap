@@ -6,6 +6,8 @@ interface CourseListProps {
     state: LoadState;
     errorMessage: string;
     onRetry: () => void;
+    onEdit?: (course: Course) => void;
+    onDelete?: (course: Course) => void;
 }
 
 export default function CourseList({
@@ -13,36 +15,35 @@ export default function CourseList({
                                        state,
                                        errorMessage,
                                        onRetry,
+                                       onEdit,
+                                       onDelete,
                                    }: CourseListProps) {
-
-    // Loading
     if (state === 'loading') {
-        return <p>Dang tai danh sach mon hoc...</p>;
+        return <p>Đang tải danh sách môn học...</p>;
     }
 
-    // Error
     if (state === 'error') {
         return (
             <div style={{ color: '#b91c1c' }}>
                 <p>{errorMessage}</p>
-
                 <button onClick={onRetry}>
-                    Thu lai
+                    Thử lại
                 </button>
             </div>
         );
     }
 
-    // Empty
     if (state === 'empty') {
         return (
             <p>
-                Khong tim thay mon hoc nao phu hop.
+                Không tìm thấy môn học nào phù hợp.
             </p>
         );
     }
 
-    // Success
+    // Chỉ hiện cột Thao tác khi có onEdit hoặc onDelete
+    const showActions = !!onEdit || !!onDelete;
+
     return (
         <table
             style={{
@@ -57,9 +58,13 @@ export default function CourseList({
                     borderBottom: '2px solid #333',
                 }}
             >
-                <th>Ten mon hoc</th>
-                <th>So tin chi</th>
-                <th>So cho con lai</th>
+                <th>Tên môn học</th>
+                <th>Số tín chỉ</th>
+                <th>Số chỗ còn lại</th>
+
+                {showActions && (
+                    <th>Thao tác</th>
+                )}
             </tr>
             </thead>
 
@@ -83,8 +88,37 @@ export default function CourseList({
                                     : 'inherit',
                         }}
                     >
-                        {course.soChoConLai} / {course.soChoToiDa}
+                        {course.soChoConLai} /{' '}
+                        {course.soChoToiDa}
                     </td>
+
+                    {showActions && (
+                        <td>
+                            {onEdit && (
+                                <button
+                                    onClick={() =>
+                                        onEdit(course)
+                                    }
+                                >
+                                    Sửa
+                                </button>
+                            )}
+
+                            {onDelete && (
+                                <button
+                                    onClick={() =>
+                                        onDelete(course)
+                                    }
+                                    style={{
+                                        marginLeft: 8,
+                                        color: '#b91c1c',
+                                    }}
+                                >
+                                    Xóa
+                                </button>
+                            )}
+                        </td>
+                    )}
                 </tr>
             ))}
             </tbody>
