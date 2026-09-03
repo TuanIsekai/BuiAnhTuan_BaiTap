@@ -9,7 +9,7 @@ import { AuthProvider } from './context/AuthContext';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
-
+import MyRegistrationsPage from './pages/MyRegistrationsPage';
 import LoginPage from './pages/LoginPage';
 import CoursesPage from './pages/CoursesPage';
 import AdminCoursesPage from './pages/AdminCoursesPage';
@@ -64,6 +64,16 @@ function App() {
                             </ProtectedRoute>
                         }
                     />
+
+                    <Route
+                        path="/my-registrations"
+                        element={
+                            <ProtectedRoute requiredRole="STUDENT">
+                                <MyRegistrationsPage />
+                            </ProtectedRoute>
+                        }
+                    />
+
                 </Routes>
             </AuthProvider>
         </BrowserRouter>

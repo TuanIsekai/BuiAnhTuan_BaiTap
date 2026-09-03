@@ -19,6 +19,12 @@ export const getCourses = (
     });
 };
 
+export const getCourseById = (id: number) => {
+    return axiosClient.get<Course>(
+        `/api/courses/${id}`
+    );
+};
+
 const toPayload = (values: CourseFormValues) => ({
     tenMonHoc: values.tenMonHoc.trim(),
     soTinChi: Number(values.soTinChi),

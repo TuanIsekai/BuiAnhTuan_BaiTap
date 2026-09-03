@@ -2,13 +2,13 @@ import {
     createContext,
     useContext,
     useState,
-    useEffect,
     type ReactNode,
 } from 'react';
 
 import type { LoginResponse } from '../types/auth';
 
 interface AuthUser {
+    id: number;
     username: string;
     role: 'ADMIN' | 'STUDENT';
 }
@@ -32,22 +32,26 @@ export function AuthProvider({
                              }: {
     children: ReactNode;
 }) {
-    const [user, setUser] = useState<AuthUser | null>(null);
-
-    // Khôi phục phiên đăng nhập khi F5
-    useEffect(() => {
+    const [user, setUser] = useState<AuthUser | null>(() => {
         const savedUser = localStorage.getItem(USER_KEY);
         const savedToken = localStorage.getItem(TOKEN_KEY);
 
         if (savedUser && savedToken) {
-            setUser(JSON.parse(savedUser));
+            try {
+                return JSON.parse(savedUser) as AuthUser;
+            } catch {
+                localStorage.removeItem(USER_KEY);
+            }
         }
-    }, []);
+
+        return null;
+    });
 
     const login = (data: LoginResponse) => {
         localStorage.setItem(TOKEN_KEY, data.token);
 
         const authUser: AuthUser = {
+            id: data.userId,
             username: data.username,
             role: data.role,
         };

@@ -8,6 +8,8 @@ interface CourseListProps {
     onRetry: () => void;
     onEdit?: (course: Course) => void;
     onDelete?: (course: Course) => void;
+    onRegister?: (course: Course) => void;
+    registeringId?: number | null;
 }
 
 export default function CourseList({
@@ -17,6 +19,8 @@ export default function CourseList({
                                        onRetry,
                                        onEdit,
                                        onDelete,
+                                       onRegister,
+                                       registeringId,
                                    }: CourseListProps) {
     if (state === 'loading') {
         return <p>Đang tải danh sách môn học...</p>;
@@ -26,6 +30,7 @@ export default function CourseList({
         return (
             <div style={{ color: '#b91c1c' }}>
                 <p>{errorMessage}</p>
+
                 <button onClick={onRetry}>
                     Thử lại
                 </button>
@@ -41,8 +46,10 @@ export default function CourseList({
         );
     }
 
-    // Chỉ hiện cột Thao tác khi có onEdit hoặc onDelete
-    const showActions = !!onEdit || !!onDelete;
+    const showActions =
+        !!onEdit ||
+        !!onDelete ||
+        !!onRegister;
 
     return (
         <table
@@ -73,12 +80,17 @@ export default function CourseList({
                 <tr
                     key={course.id}
                     style={{
-                        borderBottom: '1px solid #eee',
+                        borderBottom:
+                            '1px solid #eee',
                     }}
                 >
-                    <td>{course.tenMonHoc}</td>
+                    <td>
+                        {course.tenMonHoc}
+                    </td>
 
-                    <td>{course.soTinChi}</td>
+                    <td>
+                        {course.soTinChi}
+                    </td>
 
                     <td
                         style={{
@@ -94,11 +106,39 @@ export default function CourseList({
 
                     {showActions && (
                         <td>
+                            {onRegister && (
+                                <button
+                                    onClick={() =>
+                                        onRegister(course)
+                                    }
+                                    disabled={
+                                        course.soChoConLai ===
+                                        0 ||
+                                        registeringId ===
+                                        course.id
+                                    }
+                                >
+                                    {registeringId ===
+                                    course.id
+                                        ? 'Đang đăng ký...'
+                                        : course.soChoConLai ===
+                                        0
+                                            ? 'Hết chỗ'
+                                            : 'Đăng ký'}
+                                </button>
+                            )}
+
                             {onEdit && (
                                 <button
                                     onClick={() =>
                                         onEdit(course)
                                     }
+                                    style={{
+                                        marginLeft:
+                                            onRegister
+                                                ? 8
+                                                : 0,
+                                    }}
                                 >
                                     Sửa
                                 </button>

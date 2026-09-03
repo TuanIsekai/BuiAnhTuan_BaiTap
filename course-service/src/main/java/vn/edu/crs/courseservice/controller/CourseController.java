@@ -1,4 +1,5 @@
 package vn.edu.crs.courseservice.controller;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import jakarta.validation.Valid;
@@ -7,8 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.crs.courseservice.dto.CourseDTO;
 import vn.edu.crs.courseservice.service.CourseService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/courses")
@@ -46,5 +45,22 @@ public class CourseController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         courseService.delete(id);
+    }
+
+    // API nội bộ cho registration-service
+    @RequestMapping(
+            value = "/internal/courses/{id}/reserve-seat",
+            method = RequestMethod.PATCH
+    )
+    public void reserveSeat(@PathVariable Long id) {
+        courseService.reserveSeat(id);
+    }
+
+    @RequestMapping(
+            value = "/internal/courses/{id}/release-seat",
+            method = RequestMethod.PATCH
+    )
+    public void releaseSeat(@PathVariable Long id) {
+        courseService.releaseSeat(id);
     }
 }

@@ -22,21 +22,27 @@ public class CourseClient {
     public void reserveSeat(Long courseId) {
         String url = courseServiceBaseUrl + "/internal/courses/" +
                 courseId + "/reserve-seat";
+
+        System.out.println(">>> CALL COURSE-SERVICE: " + url);
+
         try {
-            restTemplate.exchange(url, HttpMethod.PATCH, null,
-                    Void.class);
-        } catch (HttpClientErrorException.Conflict e) {
-            throw new IllegalStateException("Mon hoc da het cho");
-        } catch (HttpClientErrorException.NotFound e) {
-            throw new IllegalStateException("Mon hoc khong ton tai");
-        } catch (HttpServerErrorException |
-                 org.springframework.web.client.ResourceAccessException e) {
+            restTemplate.exchange(
+                    url,
+                    HttpMethod.PATCH,
+                    null,
+                    Void.class
+            );
 
+            System.out.println(">>> COURSE-SERVICE OK");
 
-            throw new IllegalStateException("Khong the ket noi toi course-service, vui long thu lai sau");
+        } catch (Exception e) {
+            System.out.println(">>> COURSE-SERVICE ERROR:");
+            e.printStackTrace();
 
+            throw new IllegalStateException(
+                    "Loi goi course-service: " + e.getMessage()
+            );
         }
-
     }
     public void releaseSeat(Long courseId) {
         String url = courseServiceBaseUrl + "/internal/courses/" +
