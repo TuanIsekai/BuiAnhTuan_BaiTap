@@ -14,6 +14,7 @@ import LoginPage from './pages/LoginPage';
 import CoursesPage from './pages/CoursesPage';
 import AdminCoursesPage from './pages/AdminCoursesPage';
 import RegisterCoursePage from './pages/RegisterCoursePage';
+import ApiKeysPage from './pages/ApiKeysPage';
 
 function App() {
     return (
@@ -51,6 +52,15 @@ function App() {
                         element={
                             <ProtectedRoute requiredRole="ADMIN">
                                 <AdminCoursesPage />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/api-keys"
+                        element={
+                            <ProtectedRoute requiredRole="ADMIN">
+                                <ApiKeysPage />
                             </ProtectedRoute>
                         }
                     />
